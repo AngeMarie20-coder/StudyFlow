@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f20">
+  <title>StudyFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><div><b>StudyFlow</b><small>Ton travail, avec méthode.</small></div></div>
+      <nav>
+        <button class="nav-btn active" data-view="today">◷ <span>Aujourd'hui</span></button>
+        <button class="nav-btn" data-view="plan">＋ <span>Planifier demain</span></button>
+        <button class="nav-btn" data-view="history">▤ <span>Historique</span></button>
+      </nav>
+      <div class="sidebar-note"><span class="dot"></span> Mode local actif<small>Les données restent sur cet appareil pour le moment.</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="date-label">ESPACE DE TRAVAIL</div><h1 id="page-title">Aujourd'hui</h1></div>
+        <div class="avatar">A</div>
+      </header>
+
+      <section id="view-today" class="view">
+        <div class="welcome-row">
+          <div><p class="muted" id="welcome-date">Ta journée commence ici.</p><h2>La régularité bat les grandes résolutions.</h2></div>
+          <button class="primary" id="go-plan">＋ Préparer demain</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Tâches prévues</span><strong id="stat-total">0</strong><small>Pour cette journée</small></article>
+          <article class="stat-card"><span class="stat-label">Terminées</span><strong id="stat-done">0</strong><small>Objectifs accomplis</small></article>
+          <article class="stat-card"><span class="stat-label">Progression</span><strong id="stat-rate">0%</strong><div class="progress"><i id="progress-bar"></i></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">PASSAGE À L'ACTION</span><h2>Programme du jour</h2></div><span class="count-pill" id="task-count">0 tâche</span></div>
+        <div id="today-list" class="task-list"></div>
+        <div class="review-panel">
+          <div><span class="eyebrow">BILAN DE JOURNÉE</span><h2>Qu'est-ce qui a bloqué ?</h2><p class="muted">Un bilan honnête vaut mieux qu'une liste parfaite.</p></div>
+          <textarea id="daily-note" placeholder="Note les obstacles, les erreurs à corriger ou ce que tu as appris..."></textarea>
+          <button class="secondary" id="save-note">Enregistrer le bilan</button>
+        </div>
+      </section>
+
+      <section id="view-plan" class="view hidden">
+        <div class="welcome-row"><div><p class="muted">Construis un programme réaliste.</p><h2>Préparer la prochaine journée</h2></div></div>
+        <form id="task-form" class="form-card">
+          <div class="form-grid">
+            <label>Matière<input id="subject" required placeholder="Ex. Analyse 1"></label>
+            <label>Objectif précis<input id="goal" required placeholder="Ex. Résoudre les exercices 1 à 4"></label>
+            <label>Heure prévue<input id="time" type="time" value="08:00" required></label>
+            <label>Durée estimée (minutes)<input id="duration" type="number" min="5" max="600" value="50" required></label>
+            <label>Priorité<select id="priority"><option value="Normale">Normale</option><option value="Haute">Haute</option><option value="Basse">Basse</option></select></label>
+          </div>
+          <button class="primary" type="submit">Ajouter à mon programme</button>
+        </form>
+        <div class="section-heading"><div><span class="eyebrow">APERÇU</span><h2>Programme planifié</h2></div><span class="count-pill" id="plan-count">0 tâche</span></div>
+        <div id="plan-list" class="task-list"></div>
+      </section>
+
+      <section id="view-history" class="view hidden">
+        <div><span class="eyebrow">MES RÉSULTATS</span><h2>Historique</h2><p class="muted">Observe tes progrès sans maquiller les résultats.</p></div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+      <footer>StudyFlow · Construire une méthode, pas une illusion de productivité.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
